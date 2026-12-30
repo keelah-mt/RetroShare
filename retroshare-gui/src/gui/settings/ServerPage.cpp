@@ -225,6 +225,7 @@ ServerPage::ServerPage(QWidget * parent, Qt::WindowFlags flags)
     connect(ui.hiddenpage_proxyAddress_tor, SIGNAL(editingFinished()),this,SLOT(saveAddresses()));
     connect(ui.hiddenpage_proxyPort_tor,    SIGNAL(editingFinished()),this,SLOT(saveAddresses()));
     connect(ui.hiddenpage_proxyAddress_i2p, SIGNAL(editingFinished()),this,SLOT(saveAddresses()));
+    connect(ui.hiddenpage_proxyAddress_i2p_2, SIGNAL(editingFinished()),this,SLOT(saveAddresses()));
     connect(ui.hiddenpage_proxyPort_i2p,    SIGNAL(editingFinished()),this,SLOT(saveAddresses()));
     connect(ui.hiddenpage_localPort,        SIGNAL(editingFinished()),this,SLOT(saveAddresses()));
 
@@ -1785,7 +1786,7 @@ void ServerPage::updateStatusSam()
 	QString icon;
 	switch (ss.state) {
 	case samStatus::samState::offline:
-		enableSamElements(false);
+		enableSamElements(true);
 
 		ui.pbBobStart->setEnabled(true);
 		ui.pbBobRestart->setEnabled(false);
@@ -1815,7 +1816,7 @@ void ServerPage::updateStatusSam()
 		icon = ICON_STATUS_WORKING;
 		break;
 	case samStatus::samState::online:
-		enableSamElements(true);
+		enableSamElements(false);
 
 		ui.pbBobStart->setEnabled(false);
 		ui.pbBobRestart->setEnabled(true);
